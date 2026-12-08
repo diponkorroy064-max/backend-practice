@@ -5,8 +5,6 @@ node_modules/
 dist/
 
 # Environment variables
-.env
-.env.local
 
 # Logs
 *.log
@@ -18,8 +16,7 @@ pnpm-debug.log*
 # OS / Editor files
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
 
 /generated/prisma
-.env
+config.bat
