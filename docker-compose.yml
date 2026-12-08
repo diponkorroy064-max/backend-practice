@@ -61,5 +61,3 @@ volumes:
   pgdata:
   redisdata:
 
-
-  
