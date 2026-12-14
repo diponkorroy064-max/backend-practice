@@ -1,0 +1,24 @@
+post:
+  tags:
+    - Auth
+  summary: Login with email and password
+  description: |
+    Authenticates a user with their email and password and returns the user object.
+
+    Access token and refresh token will be included once JWT authentication is fully implemented.
+  operationId: loginUser
+  security: []
+  requestBody:
+    $ref: '../../components/requestBodies/auth/Login.yaml'
+  responses:
+    '200':
+      $ref: '../../components/responses/auth/LoginSuccess.yaml'
+    '400':
+      $ref: '../../components/responses/common/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/common/Unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/common/NotFound.yaml'
+    '500':
+      $ref: '../../components/responses/common/InternalServerError.yaml'
+      

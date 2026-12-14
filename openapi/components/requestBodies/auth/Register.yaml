@@ -1,0 +1,10 @@
+description: Multipart form data for user registration. The avatar field is optional.
+required: true
+content:
+  multipart/form-data:
+    schema:
+      $ref: '../../schemas/auth/RegisterRequest.yaml'
+    encoding:
+      avatar:
+        contentType: image/jpeg, image/png, image/webp, image/gif
+        

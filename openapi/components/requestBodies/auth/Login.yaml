@@ -1,0 +1,9 @@
+description: JSON body containing the user's email and password.
+required: true
+content:
+  application/json:
+    schema:
+      $ref: '../../schemas/auth/LoginRequest.yaml'
+    example:
+      email: refat@gmail.com
+      password: secret123

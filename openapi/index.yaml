@@ -1,0 +1,71 @@
+openapi: 3.0.3
+
+info:
+  title: Backend Setup API
+  description: |
+    REST API documentation for the Backend Setup project.
+
+    ## Authentication
+    - **Register** creates a new user account and sends a 6-digit OTP to the provided email for verification. The OTP expires in 5 minutes.
+    - **Login** authenticates an existing user and returns user details.
+
+    ## Error Format
+    All error responses share a consistent shape with a boolean `success` field and a `message` string.
+    Validation errors additionally include an `errors` object mapping each failed field name to an array of error messages.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Local Development Server
+  - url: https://api.example.com/api/v1
+    description: Production Server
+
+tags:
+  - name: Auth
+    description: User registration, login, and identity management
+
+security:
+  - BearerAuth: []
+
+paths:
+  /auth/register:
+    $ref: './paths/auth/register.yaml'
+  /auth/login:
+    $ref: './paths/auth/login.yaml'
+
+components:
+  schemas:
+    UserPublic:
+      $ref: './components/schemas/common/UserPublic.yaml'
+    RegisterRequest:
+      $ref: './components/schemas/auth/RegisterRequest.yaml'
+    LoginRequest:
+      $ref: './components/schemas/auth/LoginRequest.yaml'
+
+  responses:
+    BadRequest:
+      $ref: './components/responses/common/BadRequest.yaml'
+    Unauthorized:
+      $ref: './components/responses/common/Unauthorized.yaml'
+    NotFound:
+      $ref: './components/responses/common/NotFound.yaml'
+    Conflict:
+      $ref: './components/responses/common/Conflict.yaml'
+    InternalServerError:
+      $ref: './components/responses/common/InternalServerError.yaml'
+    RegisterSuccess:
+      $ref: './components/responses/auth/RegisterSuccess.yaml'
+    LoginSuccess:
+      $ref: './components/responses/auth/LoginSuccess.yaml'
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'JWT access token. Pass as "Authorization: Bearer <token>".'

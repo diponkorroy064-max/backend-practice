@@ -1,0 +1,22 @@
+type: object
+
+required:
+  - email
+  - password
+
+properties:
+  name:
+    type: string
+    example: MD. Refat
+
+  email:
+    type: string
+    format: email
+    example: refat@gmail.com
+
+  password:
+    type: string
+    format: password
+    minLength: 8
+    example: 'Refat@123'
+    

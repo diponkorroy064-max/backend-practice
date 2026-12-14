@@ -1,0 +1,26 @@
+post:
+  tags:
+    - Auth
+  summary: Register a new user
+  description: |
+    Creates a new user account. Accepts an optional avatar image uploaded as `multipart/form-data`.
+
+    On success:
+    - Saves the user to the database (password stored as a bcrypt hash).
+    - Uploads the avatar to R2 storage if provided.
+    - Generates a 6-digit OTP, stores it in Redis for 5 minutes, and sends it to the user's email for verification.
+    
+  operationId: registerUser
+  security: []
+  requestBody:
+    $ref: '../../components/requestBodies/auth/Register.yaml'
+  responses:
+    '200':
+      $ref: '../../components/responses/auth/RegisterSuccess.yaml'
+    '400':
+      $ref: '../../components/responses/common/BadRequest.yaml'
+    '409':
+      $ref: '../../components/responses/common/Conflict.yaml'
+    '500':
+      $ref: '../../components/responses/common/InternalServerError.yaml'
+

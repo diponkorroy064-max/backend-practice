@@ -1,0 +1,34 @@
+type: object
+description: User object returned by the API. The password field is never included.
+properties:
+  id:
+    type: string
+    example: clxyz123abc
+    description: Unique identifier (Prisma cuid).
+  name:
+    type: string
+    example: MD. Refat
+  email:
+    type: string
+    format: email
+    example: refat@gmail.com
+  avatar:
+    type: string
+    format: uri
+    nullable: true
+    example: https://pub-xxxx.r2.dev/avatar/refat.jpg
+    description: Public URL of the uploaded avatar, or null if none was provided.
+  imgKey:
+    type: string
+    nullable: true
+    example: avatar/refat.jpg
+    description: R2 storage key for the avatar (used for deletion or replacement).
+  createdAt:
+    type: string
+    format: date-time
+    example: '2025-01-15T10:30:00.000Z'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2025-01-15T10:30:00.000Z'
+    

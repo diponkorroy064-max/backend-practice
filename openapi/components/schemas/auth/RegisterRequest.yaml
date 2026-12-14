@@ -1,0 +1,27 @@
+type: object
+required:
+  - name
+  - email
+  - password
+properties:
+  name:
+    type: string
+    minLength: 2
+    example: MD. Refat
+    description: Full name of the user (minimum 2 characters).
+  email:
+    type: string
+    format: email
+    example: refat@gmail.com
+    description: Unique email address used for login and OTP delivery.
+  password:
+    type: string
+    format: password
+    minLength: 6
+    example: secret123
+    description: Account password (minimum 6 characters, stored as a bcrypt hash).
+  avatar:
+    type: string
+    format: binary
+    description: Optional profile picture. Accepted formats — JPEG, PNG, WebP, GIF.
+    

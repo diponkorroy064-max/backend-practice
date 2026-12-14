@@ -1,0 +1,16 @@
+type: object
+required:
+  - email
+  - password
+properties:
+  email:
+    type: string
+    format: email
+    example: refat@gmail.com
+    description: Registered email address.
+  password:
+    type: string
+    format: password
+    example: secret123
+    description: Account password.
+    
