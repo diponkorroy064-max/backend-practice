@@ -6,8 +6,8 @@
   "scripts": {
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
-    "dev": "node init && tsx watch src/server.ts",
-    "build": "node init && next build",
+    "dev": "tsx watch src/server.ts",
+    "build": "next build",
     "test": "vitest run",
     "postinstall": "prisma skills sync || exit 0"
   },
